@@ -11,6 +11,7 @@ class Speciality(models.Model):
     name = models.CharField(max_length=100)
     def __str__(self):
         return self.name
+    
 
 class Doctor(User):
     license_number = models.CharField(max_length=6, unique=True)
