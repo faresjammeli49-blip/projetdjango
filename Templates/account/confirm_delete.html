@@ -1,0 +1,55 @@
+{% extends 'account/base.html' %}
+
+{% block title %}{% if object %}Modifier{% else %}Ajouter{% endif %}{% endblock %}
+
+{% block content %}
+<main class="main narrow">
+
+    <section class="hero">
+        <div>
+            {% if object %}
+                <h1>Modifier une spécialité</h1>
+                <p>Mettez à jour les informations de la spécialité médicale.</p>
+            {% else %}
+                <h1>Ajouter une spécialité</h1>
+                <p>Complétez les informations pour créer une spécialité médicale.</p>
+            {% endif %}
+        </div>
+        <div class="hero-icon">{% if object %}✏️{% else %}➕{% endif %}</div>
+    </section>
+
+    <section class="card accent">
+
+        <div class="form-top">
+            <div class="form-icon">{% if object %}✏️{% else %}🩺{% endif %}</div>
+            <div>
+                {% if object %}
+                    <h2>Modification des informations</h2>
+                    <p>Modifiez les champs nécessaires ci-dessous.</p>
+                {% else %}
+                    <h2>Nouvelle spécialité</h2>
+                    <p>Informations de la spécialité médicale</p>
+                {% endif %}
+            </div>
+        </div>
+
+        <form method="post" class="form-body">
+            {% csrf_token %}
+
+            {{ form.as_p }}
+
+            <div class="form-actions">
+                <button type="submit" class="btn btn-primary">
+                    ✓ {% if object %}Enregistrer les modifications{% else %}Enregistrer{% endif %}
+                </button>
+
+                <a href="{% url 'list_specialties' %}" class="btn btn-ghost">
+                    ← Annuler
+                </a>
+            </div>
+        </form>
+
+    </section>
+
+</main>
+{% endblock %}

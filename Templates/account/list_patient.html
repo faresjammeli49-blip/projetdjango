@@ -1,0 +1,49 @@
+{% extends 'account/base.html' %}
+
+{% block title %}Patients{% endblock %}
+
+{% block content %}
+<main class="main">
+
+    <section class="hero">
+        <div>
+            <h1>Liste des patients</h1>
+            <p>Consultez les patients et accédez à leurs rendez-vous.</p>
+        </div>
+        <div class="hero-icon">🧑‍⚕️</div>
+    </section>
+
+    <section class="card">
+
+        <div class="section-header">
+            <div>
+                <h2>Nos patients</h2>
+                <p>Cliquez sur « Ses rendez-vous » pour voir l'historique d'un patient.</p>
+            </div>
+        </div>
+
+        <ul class="list cols-2">
+            {% for d in patients %}
+                <li class="item">
+                    <span class="item-main">
+                        <span class="item-icon">👤</span>
+                        <span class="item-title">{{ d.username }}</span>
+                    </span>
+
+                    <a href="{% url 'listeRendezVousByPatient' d.id %}" class="btn btn-secondary btn-sm">
+                        Ses rendez-vous →
+                    </a>
+                </li>
+            {% empty %}
+                <li class="empty">
+                    <div class="empty-icon">📋</div>
+                    <h3>Aucun patient trouvé.</h3>
+                    <p>Aucun dossier patient n'est disponible pour le moment.</p>
+                </li>
+            {% endfor %}
+        </ul>
+
+    </section>
+
+</main>
+{% endblock %}

@@ -1,0 +1,58 @@
+{% extends 'account/base.html' %}
+
+{% block title %}Rendez-vous{% endblock %}
+
+{% block content %}
+<main class="main">
+
+    <section class="hero">
+        <div>
+            <h1>Liste des rendez-vous{% if patient %} — {{ patient.username }}{% endif %}</h1>
+            <p>Consultez les rendez-vous planifiés pour ce patient.</p>
+        </div>
+        <div class="hero-icon">📅</div>
+    </section>
+
+    <section class="card">
+
+        <div class="section-header">
+            <div>
+                <h2>Rendez-vous du patient</h2>
+                <p>Détails, date et statut de chaque rendez-vous.</p>
+            </div>
+
+            <a href="{% url 'listepatients' %}" class="btn btn-secondary">
+                ← Retour aux patients
+            </a>
+        </div>
+
+        <ul class="list">
+            {% for rdv in listerendezvous %}
+                <li class="item">
+                    <div class="item-main">
+                        <span class="item-icon">🩺</span>
+                        <div>
+                            <div class="item-title">{{ rdv.reason }}</div>
+                            <div class="item-meta">
+                                📅 {{ rdv.appointment_date }} &nbsp;•&nbsp; Dr. {{ rdv.doctor }}
+                            </div>
+                        </div>
+                    </div>
+
+                    <span class="badge {% if rdv.status == 'CONFIRMED' %}badge-confirmed{% elif rdv.status == 'CANCELLED' %}badge-cancelled{% elif rdv.status == 'PENDING' %}badge-pending{% endif %}">
+                        {{ rdv.get_status_display|default:rdv.status }}
+                    </span>
+                </li>
+            {% empty %}
+                <li class="empty">
+                    <div class="empty-icon">📋</div>
+                    <h3>Aucun rendez-vous pour ce patient.</h3>
+                    <p>Aucun rendez-vous n'est enregistré pour le moment.</p>
+                </li>
+            {% endfor %}
+        </ul>
+
+    </section>
+
+</main>
+{% endblock %}

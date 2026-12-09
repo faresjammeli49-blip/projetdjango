@@ -1,0 +1,27 @@
+{% extends 'account/base.html' %}
+
+{% block title %}Connexion{% endblock %}
+
+{% block content %}
+<main class="main small">
+
+    <section class="hero">
+        <div>
+            <h1>Connexion</h1>
+            <p>Connectez-vous pour accéder à l'espace du cabinet.</p>
+        </div>
+        <div class="hero-icon">🔐</div>
+    </section>
+
+    <section class="card accent">
+        <form method="post" class="form-body">
+            {% csrf_token %}
+
+            {{ form.as_p }}
+
+            <button type="submit" class="btn btn-primary btn-block">Login</button>
+        </form>
+    </section>
+
+</main>
+{% endblock %}

@@ -1,0 +1,55 @@
+{% extends 'account/base.html' %}
+
+{% block title %}Spécialités{% endblock %}
+
+{% block content %}
+<main class="main">
+
+    <section class="hero">
+        <div>
+            <h1>Gestion des spécialités</h1>
+            <p>Organisez et consultez les spécialités médicales.</p>
+        </div>
+        <div class="hero-icon">🩺</div>
+    </section>
+
+    <section class="card">
+
+        <div class="section-header">
+            <div>
+                <h2>Nos spécialités médicales</h2>
+                <p>Sélectionnez une spécialité pour consulter ses détails.</p>
+            </div>
+
+            <a href="{% url 'createSpecialty' %}" class="btn btn-primary">
+                + Ajouter une spécialité
+            </a>
+        </div>
+
+        <ul class="list cols-2">
+            {% for s in specialties %}
+                <li class="item">
+                    <a href="{% url 'details_specialty' s.pk %}" class="item-main">
+                        <span class="item-icon">🩺</span>
+                        <span class="item-title">{{ s.name }}</span>
+                        <span class="item-arrow">→</span>
+                    </a>
+
+                    <div class="item-actions">
+                        <a href="{% url 'updateSpecialty' s.pk %}" class="btn btn-info btn-sm">✏️ Modifier</a>
+                        <a href="{% url 'deleteSpecialty' s.pk %}" class="btn btn-danger-soft btn-sm">🗑️ Supprimer</a>
+                    </div>
+                </li>
+            {% empty %}
+                <li class="empty">
+                    <div class="empty-icon">📋</div>
+                    <h3>Aucune spécialité trouvée</h3>
+                    <p>Commencez par ajouter une nouvelle spécialité médicale.</p>
+                </li>
+            {% endfor %}
+        </ul>
+
+    </section>
+
+</main>
+{% endblock %}

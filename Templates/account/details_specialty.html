@@ -1,0 +1,59 @@
+{% extends 'account/base.html' %}
+
+{% block title %}Détails{% endblock %}
+
+{% block content %}
+<main class="main narrow">
+
+    <section class="hero">
+        <div>
+            <h1>Détails de la spécialité</h1>
+            <p>Consultez les informations de la spécialité sélectionnée.</p>
+        </div>
+        <div class="hero-icon">📄</div>
+    </section>
+
+    <section class="card" style="padding: 0; overflow: hidden;">
+
+        <div class="detail-head">
+            <div class="big-icon">🩺</div>
+            <div>
+                <h2>{{ specialty.name }}</h2>
+                <p>Fiche de la spécialité médicale</p>
+            </div>
+        </div>
+
+        <div class="detail-body">
+
+            <h3>Informations générales</h3>
+
+            <div class="info-box">
+                <div class="item-icon">🏥</div>
+                <div>
+                    <p class="info-label">Nom de la spécialité</p>
+                    <p class="info-value">{{ specialty.name }}</p>
+                </div>
+            </div>
+
+            <div class="info-box">
+                <div class="item-icon">🆔</div>
+                <div>
+                    <p class="info-label">Identifiant unique</p>
+                    <p class="info-value">#{{ specialty.pk }}</p>
+                </div>
+            </div>
+
+            <div class="detail-actions">
+                <span class="badge badge-confirmed">● Fiche consultée</span>
+
+                <a href="{% url 'list_specialties' %}" class="btn btn-primary">
+                    ← Retour aux spécialités
+                </a>
+            </div>
+
+        </div>
+
+    </section>
+
+</main>
+{% endblock %}

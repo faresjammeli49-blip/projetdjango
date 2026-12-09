@@ -1,0 +1,44 @@
+{% extends 'account/base.html' %}
+
+{% block title %}Supprimer{% endblock %}
+
+{% block content %}
+<main class="main small">
+
+    <section class="card danger">
+        <div class="confirm">
+
+            <div class="confirm-icon">⚠</div>
+
+            <h1>Supprimer cette spécialité ?</h1>
+
+            <p class="subtitle">
+                Vous êtes sur le point de supprimer définitivement
+                cette spécialité médicale.
+            </p>
+
+            <span class="target">🩺 {{ object.name }}</span>
+
+            <div class="warning">
+                ⚠ Attention : cette action est irréversible.
+            </div>
+
+            <form method="post">
+                {% csrf_token %}
+
+                <div class="form-actions" style="margin-top: 0;">
+                    <button type="submit" class="btn btn-danger">
+                        🗑 Confirmer la suppression
+                    </button>
+
+                    <a href="{% url 'list_specialties' %}" class="btn btn-secondary">
+                        ← Annuler
+                    </a>
+                </div>
+            </form>
+
+        </div>
+    </section>
+
+</main>
+{% endblock %}

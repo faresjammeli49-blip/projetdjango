@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Accueil{% endblock %} | MediCare</title>
+
+    <style>
+        :root {
+            --primary: #087f8c;
+            --primary-dark: #066773;
+            --accent: #16a6a1;
+            --primary-soft: #e1f7f5;
+            --bg: #f2f7fb;
+            --surface: #ffffff;
+            --text: #193b53;
+            --text-soft: #31556a;
+            --muted: #78909c;
+            --border: #e3edf0;
+            --danger: #d94848;
+            --danger-dark: #bf3535;
+            --danger-soft: #ffeded;
+            --info: #1672b8;
+            --info-soft: #e3f2fd;
+            --warn: #9a5b20;
+            --warn-soft: #fff4e5;
+            --ok: #1b7f4f;
+            --ok-soft: #e4f6ec;
+            --radius: 16px;
+            --shadow: 0 6px 24px rgba(20, 60, 90, 0.07);
+            --shadow-hover: 0 10px 28px rgba(8, 127, 140, 0.14);
+        }
+
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            background: var(--bg);
+            color: var(--text);
+            font-family: 'Segoe UI', system-ui, -apple-system, Roboto, sans-serif;
+            line-height: 1.5;
+        }
+
+        a { color: inherit; }
+
+        /* ---------- Navbar ---------- */
+        .navbar {
+            position: sticky;
+            top: 0;
+            z-index: 20;
+            background: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(8px);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .navbar-inner {
+            max-width: 1100px;
+            margin: 0 auto;
+            min-height: 70px;
+            padding: 10px 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+            color: var(--primary);
+            font-size: 22px;
+            font-weight: 800;
+            letter-spacing: -0.3px;
+        }
+
+        .logo-icon {
+            width: 42px;
+            height: 42px;
+            border-radius: 12px;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            color: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+        }
+
+        .nav-links { display: flex; align-items: center; gap: 6px; }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--muted);
+            font-size: 14px;
+            font-weight: 600;
+            padding: 9px 15px;
+            border-radius: 10px;
+            transition: 0.2s;
+        }
+
+        .nav-links a:hover { background: var(--primary-soft); color: var(--primary); }
+        .nav-links a.active { background: var(--primary-soft); color: var(--primary); }
+
+        .nav-user { display: flex; align-items: center; gap: 10px; }
+
+        .user-chip {
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--text-soft);
+            background: var(--bg);
+            border: 1px solid var(--border);
+            padding: 7px 13px;
+            border-radius: 999px;
+        }
+
+        .nav-tag { font-size: 13px; color: var(--muted); }
+
+        /* ---------- Layout ---------- */
+        .main {
+            flex: 1;
+            width: 100%;
+            max-width: 1100px;
+            margin: 40px auto;
+            padding: 0 24px;
+        }
+
+        .main.narrow { max-width: 760px; }
+        .main.small { max-width: 560px; }
+
+        .hero {
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+            padding: 36px 40px;
+            border-radius: 22px;
+            color: #fff;
+            background: linear-gradient(120deg, var(--primary), var(--accent));
+            box-shadow: 0 14px 32px rgba(8, 127, 140, 0.2);
+        }
+
+        .hero::after {
+            content: "";
+            position: absolute;
+            right: -60px;
+            top: -60px;
+            width: 220px;
+            height: 220px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.09);
+        }
+
+        .hero h1 { font-size: 28px; letter-spacing: -0.4px; margin-bottom: 8px; }
+        .hero p { color: #d8f5f2; font-size: 14px; }
+        .hero-icon { font-size: 64px; opacity: 0.85; position: relative; z-index: 1; }
+
+        .card {
+            background: var(--surface);
+            margin-top: 26px;
+            padding: 30px;
+            border-radius: var(--radius);
+            border: 1px solid var(--border);
+            box-shadow: var(--shadow);
+        }
+
+        .card.accent { border-top: 4px solid var(--accent); }
+        .card.danger { border-top: 4px solid var(--danger); }
+
+        .section-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 14px;
+            margin-bottom: 24px;
+        }
+
+        .section-header h2 { font-size: 20px; letter-spacing: -0.2px; }
+        .section-header p { font-size: 13px; color: var(--muted); margin-top: 4px; }
+
+        /* ---------- Buttons ---------- */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 12px 20px;
+            border: 1px solid transparent;
+            border-radius: 11px;
+            font-family: inherit;
+            font-size: 14px;
+            font-weight: 600;
+            text-decoration: none;
+            cursor: pointer;
+            white-space: nowrap;
+            transition: 0.2s;
+        }
+
+        .btn:hover { transform: translateY(-2px); }
+
+        .btn-primary {
+            color: #fff;
+            background: linear-gradient(120deg, var(--primary), var(--accent));
+        }
+        .btn-primary:hover { box-shadow: var(--shadow-hover); }
+
+        .btn-secondary { color: var(--primary); background: var(--primary-soft); border-color: #cdeeeb; }
+        .btn-secondary:hover { background: #d3f2ef; }
+
+        .btn-ghost { color: #527080; background: #f0f5f7; }
+        .btn-ghost:hover { background: #e3edef; }
+
+        .btn-info { color: var(--info); background: var(--info-soft); }
+        .btn-info:hover { background: #cfe8fb; }
+
+        .btn-danger { color: #fff; background: var(--danger); }
+        .btn-danger:hover { background: var(--danger-dark); box-shadow: 0 8px 18px rgba(217, 72, 72, 0.22); }
+
+        .btn-danger-soft { color: var(--danger); background: var(--danger-soft); }
+        .btn-danger-soft:hover { background: #ffd9d9; }
+
+        .btn-sm { padding: 8px 13px; font-size: 12.5px; border-radius: 9px; }
+        .btn-block { width: 100%; }
+
+        /* ---------- Lists ---------- */
+        .list { list-style: none; display: grid; gap: 14px; }
+        .list.cols-2 { grid-template-columns: repeat(2, 1fr); }
+
+        .item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 14px;
+            padding: 14px 16px;
+            background: #f8fbfc;
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            transition: 0.25s;
+        }
+
+        .item:hover {
+            border-color: var(--accent);
+            background: #fff;
+            box-shadow: var(--shadow-hover);
+            transform: translateY(-2px);
+        }
+
+        .item-main {
+            flex: 1;
+            min-width: 0;
+            display: flex;
+            align-items: center;
+            gap: 13px;
+            text-decoration: none;
+        }
+
+        .item-icon {
+            width: 42px;
+            height: 42px;
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 11px;
+            background: var(--primary-soft);
+            font-size: 19px;
+        }
+
+        .item-title { font-weight: 700; color: var(--text-soft); overflow-wrap: anywhere; }
+        .item-meta { font-size: 13px; color: var(--muted); margin-top: 2px; }
+        .item-arrow { margin-left: auto; color: var(--accent); font-size: 20px; }
+        .item-actions { display: flex; gap: 8px; }
+
+        .empty {
+            grid-column: 1 / -1;
+            text-align: center;
+            padding: 44px 20px;
+            color: var(--muted);
+            background: #f8fbfc;
+            border: 1px dashed #cfe0e5;
+            border-radius: 14px;
+        }
+        .empty-icon { font-size: 42px; margin-bottom: 10px; }
+        .empty h3 { color: var(--text-soft); margin-bottom: 4px; }
+
+        /* ---------- Badges ---------- */
+        .badge {
+            display: inline-block;
+            padding: 5px 12px;
+            border-radius: 999px;
+            font-size: 12px;
+            font-weight: 700;
+            white-space: nowrap;
+            background: var(--primary-soft);
+            color: var(--primary);
+        }
+        .badge-pending { background: var(--warn-soft); color: var(--warn); }
+        .badge-confirmed { background: var(--ok-soft); color: var(--ok); }
+        .badge-cancelled { background: var(--danger-soft); color: var(--danger); }
+
+        /* ---------- Forms ---------- */
+        .form-top {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            padding-bottom: 22px;
+            margin-bottom: 26px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .form-icon {
+            width: 56px;
+            height: 56px;
+            border-radius: 15px;
+            background: var(--primary-soft);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 27px;
+        }
+
+        .form-top h2 { font-size: 19px; }
+        .form-top p { font-size: 13px; color: var(--muted); margin-top: 3px; }
+
+        .form-body p { margin-bottom: 20px; }
+
+        .form-body label {
+            display: block;
+            margin-bottom: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--text-soft);
+        }
+
+        .form-body input:not([type=checkbox]):not([type=radio]),
+        .form-body select,
+        .form-body textarea {
+            width: 100%;
+            padding: 13px 15px;
+            border: 1px solid #d9e6ea;
+            border-radius: 11px;
+            background: #f8fbfc;
+            color: var(--text);
+            font-family: inherit;
+            font-size: 14px;
+            transition: 0.2s;
+        }
+
+        .form-body input:focus,
+        .form-body select:focus,
+        .form-body textarea:focus {
+            outline: none;
+            border-color: var(--accent);
+            background: #fff;
+            box-shadow: 0 0 0 4px rgba(22, 166, 161, 0.12);
+        }
+
+        .form-body .helptext { display: block; margin-top: 6px; font-size: 12px; color: var(--muted); }
+
+        .form-body ul.errorlist,
+        .errorlist {
+            list-style: none;
+            margin-bottom: 8px;
+            padding: 9px 12px;
+            border-radius: 9px;
+            background: var(--danger-soft);
+            color: var(--danger);
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .form-actions { display: flex; gap: 12px; margin-top: 28px; }
+        .form-actions > * { flex: 1; }
+
+        /* ---------- Details ---------- */
+        .detail-head {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            padding: 30px 32px;
+            color: #fff;
+            background: linear-gradient(120deg, var(--primary), var(--accent));
+        }
+
+        .detail-head .big-icon {
+            width: 70px;
+            height: 70px;
+            border-radius: 18px;
+            background: rgba(255, 255, 255, 0.18);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 34px;
+        }
+
+        .detail-head h2 { font-size: 22px; margin-bottom: 4px; }
+        .detail-head p { font-size: 13px; color: #d8f5f2; }
+
+        .detail-body { padding: 30px 32px; }
+        .detail-body h3 { font-size: 16px; margin-bottom: 18px; }
+
+        .info-box {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            padding: 18px 20px;
+            margin-bottom: 14px;
+            background: #f8fbfc;
+            border: 1px solid var(--border);
+            border-radius: 13px;
+        }
+
+        .info-label { font-size: 12px; color: var(--muted); margin-bottom: 3px; }
+        .info-value { font-size: 17px; font-weight: 700; }
+
+        .detail-actions {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 14px;
+            margin-top: 26px;
+            padding-top: 22px;
+            border-top: 1px solid var(--border);
+        }
+
+        /* ---------- Confirm delete ---------- */
+        .confirm { text-align: center; padding: 14px 6px 6px; }
+
+        .confirm-icon {
+            width: 82px;
+            height: 82px;
+            margin: 0 auto 22px;
+            border-radius: 50%;
+            background: var(--danger-soft);
+            color: var(--danger);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 36px;
+        }
+
+        .confirm h1 { font-size: 24px; margin-bottom: 10px; }
+        .confirm .subtitle { color: var(--muted); font-size: 14px; line-height: 1.7; margin-bottom: 22px; }
+
+        .target {
+            display: block;
+            margin-bottom: 20px;
+            padding: 16px;
+            border-radius: 12px;
+            background: #f0fafa;
+            border: 1px solid #dceeed;
+            color: var(--primary);
+            font-size: 18px;
+            font-weight: 700;
+        }
+
+        .warning {
+            margin-bottom: 26px;
+            padding: 12px;
+            border-radius: 10px;
+            background: var(--warn-soft);
+            border: 1px solid #fed7aa;
+            color: var(--warn);
+            font-size: 13px;
+        }
+
+        /* ---------- Footer ---------- */
+        .footer { text-align: center; color: #9aadb7; font-size: 12px; padding: 26px; }
+
+        /* ---------- Responsive ---------- */
+        @media (max-width: 760px) {
+            .navbar-inner { padding: 10px 16px; }
+            .main { margin: 26px auto; padding: 0 16px; }
+            .hero { padding: 26px; }
+            .hero h1 { font-size: 22px; }
+            .hero-icon { font-size: 44px; }
+            .card { padding: 22px; }
+            .list.cols-2 { grid-template-columns: 1fr; }
+            .section-header { flex-direction: column; align-items: flex-start; }
+            .section-header .btn { width: 100%; }
+            .item { flex-direction: column; align-items: stretch; }
+            .item-actions { width: 100%; }
+            .item-actions > * { flex: 1; }
+            .form-actions, .detail-actions { flex-direction: column; align-items: stretch; }
+            .detail-head { padding: 24px; }
+            .detail-body { padding: 22px; }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header class="navbar">
+        <div class="navbar-inner">
+            <a href="{% url 'list_specialties' %}" class="logo">
+                <span class="logo-icon">✚</span>
+                MediCare
+            </a>
+
+            <nav class="nav-links">
+                <a href="{% url 'list_specialties' %}" class="{% if '/specialties' in request.path %}active{% endif %}">Spécialités</a>
+                <a href="{% url 'listepatients' %}" class="{% if '/patients' in request.path %}active{% endif %}">Patients</a>
+            </nav>
+
+            <div class="nav-user">
+                {% if user.is_authenticated %}
+                    <span class="user-chip">👤 {{ user.username }}</span>
+                    <form method="post" action="{% url 'logout' %}">
+                        {% csrf_token %}
+                        <button type="submit" class="btn btn-danger-soft btn-sm">Logout</button>
+                    </form>
+                {% else %}
+                    <span class="nav-tag">Espace de gestion médicale</span>
+                {% endif %}
+            </div>
+        </div>
+    </header>
+
+    {% block content %}{% endblock %}
+
+    <footer class="footer">
+        © 2026 MediCare - Système de gestion médicale
+    </footer>
+
+</body>
+</html>
