@@ -1,7 +1,20 @@
-from django.db import models
-from AccountApp.models import Doctor, Patient
-from django.utils import timezone;
 from django.core.exceptions import ValidationError
+from django.db import models
+from django.utils import timezone
+
+
+def validate_appointment_date(appointment):
+    date = appointment.appointment_date
+    if date is None:
+        return
+
+    unchanged = not appointment._state.adding and Appointment.objects.filter(
+        pk=appointment.pk, appointment_date=date
+    ).exists()
+
+    if not unchanged and date <= timezone.now():
+        raise ValidationError("La date du rendez-vous ne peut pas être dans le passé.")
+
 
 class Status(models.TextChoices):
     PENDING = 'PENDING', 'En attente'
@@ -19,22 +32,9 @@ class Appointment(models.Model):
     status = models.CharField(max_length=20, choices=Status.choices, default=Status.PENDING)
     doctor = models.ForeignKey('AccountApp.Doctor', on_delete=models.CASCADE, related_name='appointments')
     patient = models.ForeignKey('AccountApp.Patient', on_delete=models.CASCADE, related_name='appointments')
-    def clean(self):
-        super().clean()
-        modified_date = self._state.adding or (
-            not Appointment.objects.filter(
-                pk=self.pk,
-                appointment_date=self.appointment_date,
-            ).exists()
-        )
-        if self.appointment_date and modified_date and (
-            self.appointment_date <= timezone.now()
-        ):
-            raise ValidationError(
-                "Appointment date cannot be in the past."
-            )
-        class Meta:
-            constraints = [
+
+    class Meta:
+        constraints = [
             models.UniqueConstraint(
                 fields=['doctor', 'appointment_date'],
                 name='unique_doctor_appointment'
@@ -42,3 +42,6 @@ class Appointment(models.Model):
         ]
         ordering = ['appointment_date']
 
+    def clean(self):
+        super().clean()
+        validate_appointment_date(self)
